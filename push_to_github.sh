@@ -35,12 +35,13 @@ git commit -m "QGC with NUDT splash screen - $(date +%Y%m%d)"
 
 echo ""
 echo "🚀 添加远程仓库..."
-REPO_URL="https://github.com/$GITHUB_USER/$REPO_NAME.git"
+# 使用SSH而不是HTTPS避免密码问题
+REPO_URL="git@github.com:$GITHUB_USER/$REPO_NAME.git"
 echo "仓库URL: $REPO_URL"
 
 # 检查是否已添加
 if git remote get-url origin &> /dev/null; then
-    echo "远程仓库已存在，忽略..."
+    echo "远程仓库已存在，更新为SSH..."
     git remote set-url origin "$REPO_URL"
 else
     git remote add origin "$REPO_URL"
