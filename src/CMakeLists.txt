@@ -12,12 +12,18 @@ set_source_files_properties(UI/MainWindow.qml
         QT_RESOURCE_ALIAS MainWindow.qml
 )
 
+set_source_files_properties(UI/SplashScreen.qml
+    PROPERTIES
+        QT_RESOURCE_ALIAS UI/SplashScreen.qml
+)
+
 qt_add_qml_module(QGroundControlModule
     URI QGroundControl
     VERSION 1.0
     RESOURCE_PREFIX /qml
     QML_FILES
         UI/MainWindow.qml
+        UI/SplashScreen.qml
     IMPORTS
         QGC
     NO_PLUGIN

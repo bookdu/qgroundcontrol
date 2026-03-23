@@ -20,9 +20,29 @@ ApplicationWindow {
     // The special casing for android prevents white bars from showing up on the edges of the screen with newer android versions
     flags:      Qt.Window | (ScreenTools.isAndroid ? Qt.ExpandedClientAreaHint | Qt.NoTitleBarBackgroundHint : 0)
 
+    property bool _splashScreenShown: false
+
     Component.onCompleted: {
-        // Start the sequence of first run prompt(s)
-        firstRunPromptManager.nextPrompt()
+        // Show splash screen with university name
+        _showSplashScreen()
+    }
+
+    function _showSplashScreen() {
+        var splashComponent = Qt.createComponent("qrc:/qml/QGroundControl/UI/SplashScreen.qml")
+        if (splashComponent.status === Component.Ready) {
+            var splash = splashComponent.createObject(mainWindow)
+            splash.splashFinished.connect(function() {
+                // Hide splash screen and start first run prompts
+                splash.opacity = 0
+                splash.destroy()
+                _splashScreenShown = true
+                // Start the sequence of first run prompt(s)
+                firstRunPromptManager.nextPrompt()
+            })
+        } else {
+            // Fallback if component loading fails
+            firstRunPromptManager.nextPrompt()
+        }
     }
 
     /// Saves main window position and size and re-opens it in the same position and size next time
